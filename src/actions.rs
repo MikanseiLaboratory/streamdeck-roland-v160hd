@@ -843,3 +843,173 @@ mod tests {
         }
     }
 }
+
+// ---------------------------------------------------------------- Stream Deck host
+
+use serde_json::Value;
+use streamdeck_plugin::Result as SdResult;
+use streamdeck_plugin::{streamdeck_action, ActionContext, ActionPayload, KeypadAction};
+
+use crate::state::AppState;
+
+macro_rules! v160hd_action {
+    ($name:ident, $uuid:literal) => {
+        #[derive(Default)]
+        pub struct $name;
+
+        #[streamdeck_action(uuid = $uuid, settings = ActionSettings, state = AppState)]
+        impl KeypadAction for $name {
+            async fn on_will_appear(
+                &mut self,
+                _payload: &ActionPayload,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                let context = ctx.identity().context.clone();
+                let settings = ctx.settings();
+                ctx.state().watch_key($uuid, &context, &settings);
+                Ok(())
+            }
+
+            async fn on_will_disappear(
+                &mut self,
+                _payload: &ActionPayload,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                ctx.state().unwatch_key(&ctx.identity().context);
+                Ok(())
+            }
+
+            async fn on_did_receive_settings(
+                &mut self,
+                _payload: &ActionPayload,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                let context = ctx.identity().context.clone();
+                let settings = ctx.settings();
+                ctx.state().watch_key($uuid, &context, &settings);
+                ctx.state().push_status(&context);
+                Ok(())
+            }
+
+            async fn on_key_down(
+                &mut self,
+                _payload: &ActionPayload,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                let context = ctx.identity().context.clone();
+                let settings = ctx.settings();
+                ctx.state()
+                    .run_action($uuid, &context, &settings, Gesture::Down);
+                Ok(())
+            }
+
+            async fn on_key_up(
+                &mut self,
+                _payload: &ActionPayload,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                let context = ctx.identity().context.clone();
+                let settings = ctx.settings();
+                ctx.state()
+                    .run_action($uuid, &context, &settings, Gesture::Up);
+                Ok(())
+            }
+
+            async fn on_property_inspector_did_appear(
+                &mut self,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                let context = ctx.identity().context.clone();
+                ctx.state().pi_opened($uuid, &context);
+                Ok(())
+            }
+
+            async fn on_property_inspector_did_disappear(
+                &mut self,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                ctx.state().pi_closed(&ctx.identity().context);
+                Ok(())
+            }
+
+            async fn on_property_inspector_message(
+                &mut self,
+                payload: &Value,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                let message: PiMessage =
+                    serde_json::from_value(payload.clone()).unwrap_or(PiMessage {
+                        property_inspector: None,
+                        command: None,
+                        host: None,
+                        password: None,
+                    });
+                let context = ctx.identity().context.clone();
+                ctx.state().on_pi_message($uuid, &context, message);
+                Ok(())
+            }
+        }
+    };
+}
+
+use crate::settings::PiMessage;
+
+v160hd_action!(
+    SelectPgmAction,
+    "dev.mikanseilaboratory.roland.v160hd.select.pgm"
+);
+v160hd_action!(
+    SelectPstAction,
+    "dev.mikanseilaboratory.roland.v160hd.select.pst"
+);
+v160hd_action!(CutAction, "dev.mikanseilaboratory.roland.v160hd.cut");
+v160hd_action!(AutoAction, "dev.mikanseilaboratory.roland.v160hd.auto");
+v160hd_action!(
+    PanelSwitchAction,
+    "dev.mikanseilaboratory.roland.v160hd.panel.switch"
+);
+v160hd_action!(
+    InputAssignAction,
+    "dev.mikanseilaboratory.roland.v160hd.input.assign"
+);
+v160hd_action!(
+    OutputAssignAction,
+    "dev.mikanseilaboratory.roland.v160hd.output.assign"
+);
+v160hd_action!(AuxAction, "dev.mikanseilaboratory.roland.v160hd.aux");
+v160hd_action!(
+    LayerEnableAction,
+    "dev.mikanseilaboratory.roland.v160hd.layer.enable"
+);
+v160hd_action!(PinpAction, "dev.mikanseilaboratory.roland.v160hd.pinp");
+v160hd_action!(DskAction, "dev.mikanseilaboratory.roland.v160hd.dsk");
+v160hd_action!(
+    TransitionAction,
+    "dev.mikanseilaboratory.roland.v160hd.transition"
+);
+v160hd_action!(MemoryAction, "dev.mikanseilaboratory.roland.v160hd.memory");
+v160hd_action!(FreezeAction, "dev.mikanseilaboratory.roland.v160hd.freeze");
+v160hd_action!(MacroAction, "dev.mikanseilaboratory.roland.v160hd.macro");
+v160hd_action!(CameraAction, "dev.mikanseilaboratory.roland.v160hd.camera");
+
+/// Ensure the action registrations are linked into the binary.
+pub fn force_link() {
+    let _ = (
+        std::any::TypeId::of::<SelectPgmAction>(),
+        std::any::TypeId::of::<SelectPstAction>(),
+        std::any::TypeId::of::<CutAction>(),
+        std::any::TypeId::of::<AutoAction>(),
+        std::any::TypeId::of::<PanelSwitchAction>(),
+        std::any::TypeId::of::<InputAssignAction>(),
+        std::any::TypeId::of::<OutputAssignAction>(),
+        std::any::TypeId::of::<AuxAction>(),
+        std::any::TypeId::of::<LayerEnableAction>(),
+        std::any::TypeId::of::<PinpAction>(),
+        std::any::TypeId::of::<DskAction>(),
+        std::any::TypeId::of::<TransitionAction>(),
+        std::any::TypeId::of::<MemoryAction>(),
+        std::any::TypeId::of::<FreezeAction>(),
+        std::any::TypeId::of::<MacroAction>(),
+        std::any::TypeId::of::<CameraAction>(),
+    );
+}
