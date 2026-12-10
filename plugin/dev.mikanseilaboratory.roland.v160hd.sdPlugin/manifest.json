@@ -1,149 +1,256 @@
 {
-  "SDKVersion": 2,
-  "Author": "未完成成果物研究所",
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "dev.mikanseilaboratory.roland.v160hd",
+  "Name": "V-160HD Remote",
+  "Author": "MikanseiLaboratory",
+  "Description": "V-160HD Remote puts a Roland V-160HD on your Stream Deck. Switch program and preview, run cut and auto, fire transitions and control PinP and DSK, all from one deck.\n\nKeys follow the switcher: the program key goes red and the preview key green, so the operator sees the same bus the video switcher is on. Dials on Stream Deck + handle the video fader, transition time, position and camera speed.\n\n- Program and preview source selection, with tally\n- Program, preview and AUX source selection\n- Cut, auto and transition control\n- PinP, DSK and layer composition\n- Panel switch, input and output assignment\n- Memory, freeze, macro and camera control\n- Keys and Stream Deck + dials\n\nRequirements: a Roland V-160HD reachable over the network, Stream Deck 7.1 or later, Windows 10 or 11 (64-bit) or macOS 13 Ventura or later. The plugin only talks to your switcher on your own network and collects no data.\n\nListing artwork was created with AI assistance and edited by hand.",
+  "Version": "0.2.0.0",
+  "Icon": "images/plugin",
+  "Category": "V-160HD Remote",
+  "CategoryIcon": "images/category",
   "CodePath": "bin/plugin",
   "CodePathWin": "bin/plugin.exe",
   "CodePathMac": "bin/plugin",
-  "Description": "Roland V-160HD LAN control for Stream Deck.",
-  "Name": "Roland V-160HD [MikanseiLaboratory]",
-  "Icon": "images/plugin",
-  "Category": "Roland V-160HD [MikanseiLaboratory]",
-  "CategoryIcon": "images/plugin",
-  "UUID": "dev.mikanseilaboratory.roland.v160hd",
-  "Version": "0.0.0.0",
+  "SupportURL": "https://github.com/MikanseiLaboratory/streamdeck-roland-v160hd/issues",
+  "URL": "https://github.com/MikanseiLaboratory/streamdeck-roland-v160hd",
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
   "OS": [
-    { "Platform": "windows", "MinimumVersion": "10" },
-    { "Platform": "mac", "MinimumVersion": "10.15" }
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "13"
+    }
   ],
-  "Software": { "MinimumVersion": "6.4" },
   "Actions": [
     {
-      "Icon": "images/plugin",
-      "Name": "Select PGM",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "V-160HDのPGMソースを切り替える",
       "UUID": "dev.mikanseilaboratory.roland.v160hd.select.pgm",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Select PGM",
+      "Icon": "images/actions/select-pgm",
+      "Tooltip": "V-160HDのPGMソースを切り替える",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/select-pgm"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Select PRV",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "V-160HDのPRVソースを切り替える",
       "UUID": "dev.mikanseilaboratory.roland.v160hd.select.pst",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Select PRV",
+      "Icon": "images/actions/select-pst",
+      "Tooltip": "V-160HDのPRVソースを切り替える",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/select-pst"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "CUT",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "CUTスイッチ",
       "UUID": "dev.mikanseilaboratory.roland.v160hd.cut",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "CUT",
+      "Icon": "images/actions/cut",
+      "Tooltip": "CUTスイッチ",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/cut"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "AUTO",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "AUTOトランジション",
       "UUID": "dev.mikanseilaboratory.roland.v160hd.auto",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "AUTO",
+      "Icon": "images/actions/auto",
+      "Tooltip": "AUTOトランジション",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/auto"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Panel Switch",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "パネルスイッチを押す / 離す",
       "UUID": "dev.mikanseilaboratory.roland.v160hd.panel.switch",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Panel Switch",
+      "Icon": "images/actions/panel-switch",
+      "Tooltip": "パネルスイッチを押す / 離す",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/panel-switch"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Input Assign",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "入力チャンネルのソース割り当て",
       "UUID": "dev.mikanseilaboratory.roland.v160hd.input.assign",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Input Assign",
+      "Icon": "images/actions/input-assign",
+      "Tooltip": "入力チャンネルのソース割り当て",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/input-assign"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Output Assign",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "出力コネクタのバス割り当て",
       "UUID": "dev.mikanseilaboratory.roland.v160hd.output.assign",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Output Assign",
+      "Icon": "images/actions/output-assign",
+      "Tooltip": "出力コネクタのバス割り当て",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/output-assign"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "AUX",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "AUXソース / ミュート / リンク",
       "UUID": "dev.mikanseilaboratory.roland.v160hd.aux",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "AUX",
+      "Icon": "images/actions/aux-source",
+      "Tooltip": "AUXソース / ミュート / リンク",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/aux-source"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Layer Enable",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "PGM / SUB PGMのPinP・DSKレイヤー",
       "UUID": "dev.mikanseilaboratory.roland.v160hd.layer.enable",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Layer Enable",
+      "Icon": "images/actions/layer-enable",
+      "Tooltip": "PGM / SUB PGMのPinP・DSKレイヤー",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/layer-enable"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "PinP",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "PinP & Keyパラメータ",
       "UUID": "dev.mikanseilaboratory.roland.v160hd.pinp",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "PinP",
+      "Icon": "images/actions/pinp",
+      "Tooltip": "PinP & Keyパラメータ",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/pinp"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "DSK",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "DSKパラメータ",
       "UUID": "dev.mikanseilaboratory.roland.v160hd.dsk",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "DSK",
+      "Icon": "images/actions/dsk",
+      "Tooltip": "DSKパラメータ",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/dsk"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Transition",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "トランジション種別と時間",
       "UUID": "dev.mikanseilaboratory.roland.v160hd.transition",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Transition",
+      "Icon": "images/actions/transition",
+      "Tooltip": "トランジション種別と時間",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/transition"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Memory",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "プリセットメモリの読み込み / 保存 / 初期化",
       "UUID": "dev.mikanseilaboratory.roland.v160hd.memory",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Memory",
+      "Icon": "images/actions/memory",
+      "Tooltip": "プリセットメモリの読み込み / 保存 / 初期化",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/memory"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Freeze",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "フリーズ",
       "UUID": "dev.mikanseilaboratory.roland.v160hd.freeze",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Freeze",
+      "Icon": "images/actions/freeze",
+      "Tooltip": "フリーズ",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/freeze"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Macro",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "マクロ実行",
       "UUID": "dev.mikanseilaboratory.roland.v160hd.macro",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Macro",
+      "Icon": "images/actions/macro",
+      "Tooltip": "マクロ実行",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/macro"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Camera",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "カメラPTZ。パン / チルト / ズーム / フォーカスは押している間動作",
       "UUID": "dev.mikanseilaboratory.roland.v160hd.camera",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Camera",
+      "Icon": "images/actions/camera",
+      "Tooltip": "カメラPTZ。パン / チルト / ズーム / フォーカスは押している間動作",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/camera"
+        }
+      ]
     }
   ]
 }
