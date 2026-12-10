@@ -7,3 +7,5 @@ plugin/dev.mikanseilaboratory.roland.v160hd.sdPlugin/bin/plugin.exe
 
 tools/marketplace/node_modules
 /marketplace/build
+pi/node_modules
+
