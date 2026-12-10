@@ -16,6 +16,10 @@ use crate::tally::{image_data_uri, TallyBinding, TallyLight};
 /// Official `0C00xx` tally map: HDMI 00–07, SDI 08–0F, Still 10–1F, Input 20–33.
 const TALLY_SLOTS: usize = 0x34;
 
+type StatusEvent = (EndpointKey, ConnectionStatus);
+type IdleEvent = (EndpointKey, u64);
+type TallyEvent = (EndpointKey, Vec<(u8, TallyState)>);
+
 #[derive(Clone)]
 struct KeyWatch {
     endpoint: Option<EndpointKey>,
@@ -29,9 +33,9 @@ struct Inner {
     tally_states: Mutex<HashMap<EndpointKey, [TallyState; TALLY_SLOTS]>>,
     last_light: Mutex<HashMap<String, Option<TallyLight>>>,
     sender: Mutex<Option<CommandSender>>,
-    status_rx: Mutex<Option<mpsc::UnboundedReceiver<(EndpointKey, ConnectionStatus)>>>,
-    idle_rx: Mutex<Option<mpsc::UnboundedReceiver<(EndpointKey, u64)>>>,
-    tally_rx: Mutex<Option<mpsc::UnboundedReceiver<(EndpointKey, Vec<(u8, TallyState)>)>>>,
+    status_rx: Mutex<Option<mpsc::UnboundedReceiver<StatusEvent>>>,
+    idle_rx: Mutex<Option<mpsc::UnboundedReceiver<IdleEvent>>>,
+    tally_rx: Mutex<Option<mpsc::UnboundedReceiver<TallyEvent>>>,
     log_rx: Mutex<Option<mpsc::UnboundedReceiver<String>>>,
 }
 
